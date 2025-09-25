@@ -1,0 +1,101 @@
+/* Styles de base */
+html{color-scheme:dark light}
+body{
+  font-family:var(--font-sans);
+  font-size:var(--step-0);
+  line-height:1.5;
+  background:var(--color-bg);
+  color:var(--color-text);
+  text-rendering:optimizeLegibility;
+}
+
+.container{
+  width:100%;
+  max-width:var(--container);
+  margin-inline:auto;
+  padding-inline:var(--gutter);
+}
+
+.muted{color:var(--color-text-muted)}
+.small{font-size:var(--step--1)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;border-radius:var(--radius-1);padding:.625rem .9rem;font-weight:600;transition:all var(--dur-2) var(--ease)}
+.btn-primary{background:var(--color-primary);color:white;box-shadow:var(--shadow-1)}
+.btn-primary:hover{background:var(--color-primary-600);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--color-text);border:1px solid color-mix(in oklab, var(--color-text) 18%, transparent);}
+.btn-ghost:hover{border-color:color-mix(in oklab, var(--color-text) 36%, transparent);background:color-mix(in oklab, var(--color-text) 6%, transparent)}
+
+/* Icon button */
+.icon-btn{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:var(--radius-round);color:var(--color-text);background:transparent;transition:background var(--dur-1) var(--ease), transform var(--dur-1) var(--ease)}
+.icon-btn:hover{background:color-mix(in oklab, var(--color-text) 8%, transparent)}
+.icon-btn:active{transform:scale(.98)}
+
+/* Avatar */
+.avatar{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:var(--radius-round);background:var(--color-primary);color:white;font-weight:700}
+
+/* En-tête (sticky) avec burger menu 100% CSS */
+.sf-header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg, rgba(0,0,0,.7), rgba(0,0,0,0));backdrop-filter:saturate(120%) blur(6px)}
+.sf-header[data-elevated]{box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-block:.75rem}
+/* Checkbox cachée qui pilote l'ouverture du menu mobile */
+.nav-checkbox{position:absolute;inline-size:1px;block-size:1px;opacity:0;pointer-events:none}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:.3px}
+.brand-mark{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:.25rem;background:var(--color-primary);color:white}
+.brand-text{font-size:1.05rem}
+
+.primary-nav{position:fixed;inset:0 30% 0 0;transform:translateX(-100%);transition:transform var(--dur-2) var(--ease);background:var(--color-surface);padding:1rem;box-shadow:var(--shadow-2)}
+.primary-nav.is-open{transform:translateX(0)}
+/* Toggle sans JS : quand la checkbox est cochée, le menu coulisse */
+.nav-checkbox:checked ~ .primary-nav{transform:translateX(0)}
+@media (min-width:768px){
+  .primary-nav{position:static;transform:none;inset:auto;background:transparent;padding:0;box-shadow:none}
+}
+.nav-list{display:flex;flex-direction:column;gap:.25rem}
+@media (min-width:768px){.nav-list{flex-direction:row;gap:.75rem}}
+.nav-link{display:block;padding:.5rem .75rem;border-radius:var(--radius-1);color:var(--color-text-muted);transition:color var(--dur-1) var(--ease), background var(--dur-1) var(--ease)}
+.nav-link:hover{background:color-mix(in oklab, var(--color-text) 6%, transparent);color:var(--color-text)}
+.nav-link.is-active{color:white}
+
+.search{display:none;align-items:center;gap:.25rem;background:var(--color-elevated);padding:.25rem .35rem;border-radius:var(--radius-round)}
+.search-input{background:transparent;border:0;color:var(--color-text);width:10ch}
+@media (min-width:768px){.search{display:flex}.search-input{width:20ch}}
+
+.header-actions{display:flex;align-items:center;gap:.5rem}
+@media (min-width:768px){.nav-toggle{display:none}}
+
+/* Hero (image de fond + dégradé) */
+.hero{position:relative;min-height:65svh;display:grid}
+.hero-media{position:absolute;inset:0;background:
+  linear-gradient(180deg, rgba(0,0,0,.3), rgba(0,0,0,.6)),
+  url('../images/hero.jpg') center/cover no-repeat;
+}
+.hero::after{content:"";position:absolute;inset:0;background:var(--gradient-hero)}
+.hero-content{position:relative;z-index:1;align-self:end;padding-block:var(--space-7);display:grid;gap:var(--space-4)}
+.hero-title{font-size:var(--step-5);font-weight:800;line-height:1.1}
+.hero-subtitle{font-size:var(--step-1);color:var(--color-text-muted)}
+.hero-cta{display:flex;gap:.5rem;flex-wrap:wrap}
+
+/* Sections */
+.section-header{display:flex;align-items:center;justify-content:space-between;padding-block:var(--space-4)}
+.section-title{font-size:var(--step-2)}
+.section-link{color:var(--color-text-muted)}
+
+/* Rail (type carrousel) — défilement horizontal avec scroll-snap */
+.media-rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:var(--rail-gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1px}
+.media-rail>.card{scroll-snap-align:start}
+@media (min-width:480px){.media-rail{grid-auto-columns:50%}}
+@media (min-width:768px){.media-rail{grid-auto-columns:33.33%}}
+@media (min-width:1024px){.media-rail{grid-auto-columns:25%}}
+@media (min-width:1280px){.media-rail{grid-auto-columns:20%}}
+
+/* Cartes : l'image est au-dessus du halo (::after), légère élévation au survol */
+.card{aspect-ratio:2/3;border-radius:var(--radius-2);background:linear-gradient(180deg, #2a2f3a, #1a1f28);position:relative;overflow:hidden;box-shadow:var(--shadow-1);transform:translateZ(0);transition:transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease)}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%, rgba(255,255,255,.08), transparent 60%);z-index:1;pointer-events:none}
+.card img{display:block;width:100%;height:100%;object-fit:cover;position:relative;z-index:2}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+
+/* Footer */
+.sf-footer{padding-block:var(--space-6);border-top:1px solid color-mix(in oklab, var(--color-text) 8%, transparent)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+

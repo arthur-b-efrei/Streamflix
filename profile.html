@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>StreamFlix - Profil</title>
+    <!-- CSS -->
+    <link rel="stylesheet" href="asset/css/reset.css">
+    <link rel="stylesheet" href="asset/css/variables.css">
+    <link rel="stylesheet" href="asset/css/base.css">
+    <link rel="stylesheet" href="asset/css/layout.css">
+    <link rel="stylesheet" href="asset/css/components.css">
+    <link rel="stylesheet" href="asset/css/utilities.css">
+    <link rel="stylesheet" href="asset/css/profile.css">
+</head>
+<body class="theme-dark">
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="sf-header" data-elevated>
+        <div class="container header-row">
+             <input type="checkbox" id="nav-check" class="nav-checkbox" aria-hidden="true">
+             <label for="nav-check" class="icon-btn nav-toggle" aria-controls="primary-nav" aria-label="Ouvrir le menu">
+                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+             </label>
+            <a href="index.html" class="brand"><span class="brand-mark">S</span><span class="brand-text">treamFlix</span></a>
+             <nav id="primary-nav" class="primary-nav" aria-label="Navigation principale">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="index.html">Accueil</a></li>
+                    <li><a class="nav-link" href="movies.html">Films</a></li>
+                    <li><a class="nav-link" href="series.html">Séries</a></li>
+                    <li><a class="nav-link is-active" href="profile.html">Profil</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <form class="search" role="search">
+                    <label class="sr-only" for="q">Rechercher</label>
+                    <input id="q" name="q" class="search-input" type="search" placeholder="Rechercher..." autocomplete="off" />
+                    <button class="icon-btn" aria-label="Rechercher">
+                        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
+                    </button>
+                </form>
+                <button class="avatar" aria-label="Ouvrir le profil"><span class="avatar-initial">A</span></button>
+            </div>
+        </div>
+    </header>
+
+     <main id="main" class="container" aria-labelledby="page-title">
+        <header class="page-header section-header">
+             <h1 id="page-title" class="section-title">Votre profil</h1>
+        </header>
+
+        <section class="grid">
+            <div class="elevated stack" style="padding:1rem">
+                <div class="inline" style="gap:1rem">
+                    <div class="avatar" style="width:3rem;height:3rem"><span class="avatar-initial">A</span></div>
+                    <div>
+                        <h2 style="font-size:var(--step-1)">Arthur</h2>
+                        <p class="muted small">Membre depuis 2025</p>
+                    </div>
+                </div>
+                <div class="inline" style="gap:.5rem">
+                    <button class="btn btn-primary">Gérer le compte(marche pas)</button>
+                    <button class="btn btn-ghost">Se déconnecter (non plus)</button>
+                </div>
+            </div>
+
+            <div class="stack">
+                <h2 class="small muted">Ma liste</h2>
+                 <div class="gallery" data-type="movie" data-feed="trending" role="list" aria-label="Ma liste">
+                    <article class="card"></article>
+                    <article class="card"></article>
+                    <article class="card"></article>
+                    <article class="card"></article>
+                    <article class="card"></article>
+                    <article class="card"></article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sf-footer">
+        <div class="container footer-row">
+            <p class="muted"> @2025 StreamFlix</p>
+            <p class="muted"> @ Arthur</p>
+        </div>
+    </footer>
+
+     <script type="module" src="asset/js/app.js"></script>
+</body>
+</html>
+

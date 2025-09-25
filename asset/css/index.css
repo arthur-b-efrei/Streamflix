@@ -1,0 +1,6 @@
+/* Index page specific styles */
+.rail-section{padding-block:var(--space-5)}
+.media-rail{scrollbar-width:thin}
+.media-rail::-webkit-scrollbar{height:8px}
+.media-rail::-webkit-scrollbar-thumb{background:color-mix(in oklab, var(--color-text) 14%, transparent);border-radius:8px}
+
